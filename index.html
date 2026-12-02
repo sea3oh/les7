@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сервис «Удаление деревьев» — г. Жлобин</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{
+  --bg:#F7F8F6;
+  --white:#FFFFFF;
+  --green:#1E3F20;
+  --green-soft:#2C5530;
+  --amber:#E07A22;
+  --amber-dark:#C96A18;
+  --viber:#7360F2;
+  --text:#1C1E1C;
+  --muted:#5C635C;
+  --radius-card:16px;
+  --radius-btn:12px;
+  --shadow:0 4px 24px rgba(28,30,28,.06);
+  --shadow-hover:0 10px 32px rgba(28,30,28,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:1180px;margin:0 auto;padding:0 20px}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 24px;border-radius:var(--radius-btn);
+  font-weight:700;font-size:15px;border:none;cursor:pointer;
+  transition:all .25s ease;white-space:nowrap;
+}
+.btn-amber{background:var(--amber);color:#fff;box-shadow:0 6px 18px rgba(224,122,34,.28)}
+.btn-amber:hover{background:var(--amber-dark);transform:translateY(-2px);box-shadow:0 10px 24px rgba(224,122,34,.36)}
+.btn-viber{background:transparent;color:var(--viber);border:2px solid var(--viber)}
+.btn-viber:hover{background:var(--viber);color:#fff;transform:translateY(-2px)}
+.btn-viber-solid{background:var(--viber);color:#fff;box-shadow:0 6px 18px rgba(115,96,242,.28)}
+.btn-viber-solid:hover{background:#5f4de0;transform:translateY(-2px)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-soft);transform:translateY(-2px)}
+
+/* ---------- Header ---------- */
+.header{
+  background:rgba(247,248,246,.85);backdrop-filter:blur(12px);
+  position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(28,30,28,.06);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{line-height:1.25}
+.logo strong{display:block;font-size:15px;font-weight:800;letter-spacing:.04em;color:var(--green)}
+.logo span{font-size:11.5px;color:var(--muted);font-weight:500}
+.header-contacts{display:flex;align-items:center;gap:14px}
+.header-phone{font-size:18px;font-weight:800;color:var(--text);letter-spacing:.01em;transition:color .2s}
+.header-phone:hover{color:var(--amber)}
+.viber-mini{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--viber);color:#fff;padding:10px 16px;
+  border-radius:var(--radius-btn);font-weight:700;font-size:13.5px;
+  transition:all .25s;
+}
+.viber-mini:hover{background:#5f4de0;transform:translateY(-2px)}
+.viber-mini svg{flex-shrink:0}
+.header-mobile-phone{display:none}
+
+/* ---------- Hero ---------- */
+.hero{padding:56px 0 48px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{
+  font-size:clamp(30px,4.4vw,50px);line-height:1.12;font-weight:800;
+  letter-spacing:-.02em;color:var(--text);margin-bottom:20px;
+}
+.hero h1 .accent{color:var(--green)}
+.hero-sub{font-size:17px;color:var(--muted);max-width:520px;margin-bottom:28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-media{
+  position:relative;border-radius:24px;overflow:hidden;
+  aspect-ratio:4/4.4;background:#dfe4dc;
+  box-shadow:var(--shadow-hover);
+}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-badge{
+  position:absolute;left:16px;right:16px;bottom:16px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px;
+  font-size:13.5px;font-weight:600;color:var(--green);
+  box-shadow:0 4px 16px rgba(0,0,0,.10);
+}
+.hero-badge svg{flex-shrink:0;color:var(--amber)}
+
+/* ---------- Section common ---------- */
+.section{padding:60px 0}
+.section-head{max-width:640px;margin-bottom:36px}
+.section-eyebrow{
+  display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--amber);margin-bottom:10px;
+}
+.section-title{font-size:clamp(26px,3.2vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--text)}
+.section-desc{font-size:16px;color:var(--muted);margin-top:12px}
+
+/* ---------- Services ---------- */
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.service-card{
+  background:var(--white);border-radius:var(--radius-card);padding:28px;
+  box-shadow:var(--shadow);transition:all .3s ease;border:1px solid rgba(28,30,28,.04);
+}
+.service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.service-icon{
+  width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:rgba(30,63,32,.08);color:var(--green);margin-bottom:18px;
+}
+.service-card h3{font-size:18.5px;font-weight:700;margin-bottom:8px;line-height:1.3}
+.service-card p{font-size:14.5px;color:var(--muted);margin-bottom:16px}
+.service-price{font-size:15px;font-weight:800;color:var(--amber)}
+
+/* ---------- Works ---------- */
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work-card{border-radius:var(--radius-card);overflow:hidden;background:var(--white);box-shadow:var(--shadow);border:1px solid rgba(28,30,28,.04)}
+.work-img{aspect-ratio:4/3;overflow:hidden;background:#dfe4dc}
+.work-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.work-card:hover .work-img img{transform:scale(1.06)}
+.work-caption{padding:16px 18px;font-size:14px;font-weight:600;color:var(--text)}
+.work-caption span{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px}
+
+/* ---------- Steps ---------- */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step-card{
+  background:var(--white);border-radius:var(--radius-card);padding:30px 26px;
+  box-shadow:var(--shadow);border:1px solid rgba(28,30,28,.04);position:relative;
+}
+.step-num{
+  font-size:44px;font-weight:800;color:rgba(30,63,32,.12);line-height:1;
+  margin-bottom:14px;letter-spacing:-.03em;
+}
+.step-card h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.step-card p{font-size:14px;color:var(--muted)}
+
+/* ---------- Contacts ---------- */
+.contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.contact-card{
+  background:var(--green);color:#fff;border-radius:20px;padding:36px 32px;
+  box-shadow:0 12px 40px rgba(30,63,32,.24);
+}
+.contact-card h2{font-size:clamp(22px,2.4vw,28px);font-weight:800;margin-bottom:6px;line-height:1.2}
+.contact-card .sub{font-size:14px;color:rgba(255,255,255,.72);margin-bottom:24px}
+.contact-phone{font-size:clamp(24px,3vw,32px);font-weight:800;display:block;margin-bottom:20px;transition:opacity .2s}
+.contact-phone:hover{opacity:.8}
+.contact-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.contact-btns .btn{padding:13px 22px;font-size:14px}
+.contact-btns .btn-viber-solid{box-shadow:none}
+.form-title{font-size:14px;font-weight:700;margin-bottom:14px;color:rgba(255,255,255,.9)}
+.lead-form{display:grid;gap:10px}
+.lead-form input{
+  width:100%;padding:13px 16px;border-radius:var(--radius-btn);border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:14.5px;outline:none;
+  transition:border .2s,background .2s;
+}
+.lead-form input::placeholder{color:rgba(255,255,255,.55)}
+.lead-form input:focus{border-color:var(--amber);background:rgba(255,255,255,.14)}
+.lead-form .btn-amber{width:100%;margin-top:4px}
+
+.map-card{
+  background:var(--white);border-radius:20px;overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid rgba(28,30,28,.06);
+  min-height:350px;display:flex;align-items:center;justify-content:center;position:relative;
+}
+.map-placeholder{
+  text-align:center;padding:40px 24px;color:var(--muted);
+}
+.map-placeholder svg{color:var(--green);opacity:.4;margin:0 auto 16px}
+.map-placeholder p{font-size:14.5px;font-weight:600;color:var(--text);margin-bottom:4px}
+.map-placeholder span{font-size:12.5px}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--white);border-top:1px solid rgba(28,30,28,.06);padding:32px 0;margin-top:20px}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.footer-logo strong{display:block;font-size:14px;font-weight:800;color:var(--green);letter-spacing:.03em}
+.footer-logo span{font-size:11.5px;color:var(--muted)}
+.footer-contacts{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.footer-phone{font-weight:800;font-size:16px;transition:color .2s}
+.footer-phone:hover{color:var(--amber)}
+.footer-legal{font-size:11.5px;color:var(--muted);width:100%;margin-top:8px}
+
+/* ---------- Sticky Viber (mobile) ---------- */
+.sticky-viber{
+  display:none;position:fixed;bottom:20px;right:20px;z-index:100;
+  width:58px;height:58px;border-radius:50%;background:var(--viber);
+  align-items:center;justify-content:center;color:#fff;
+  box-shadow:0 8px 28px rgba(115,96,242,.45);
+  transition:transform .25s,background .25s;
+}
+.sticky-viber:hover{background:#5f4de0;transform:scale(1.08)}
+.sticky-viber svg{width:26px;height:26px}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translate(-50%,120%);
+  background:var(--green);color:#fff;padding:14px 22px;border-radius:12px;
+  font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.2);
+  z-index:200;display:flex;align-items:center;gap:10px;
+  opacity:0;transition:transform .4s cubic-bezier(.2,.9,.3,1.2),opacity .3s;
+  max-width:calc(100% - 40px);
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .hero-media{aspect-ratio:4/3;order:-1}
+  .services-grid{grid-template-columns:1fr}
+  .works-grid{grid-template-columns:1fr 1fr}
+  .steps-grid{grid-template-columns:1fr}
+  .contacts-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .container{padding:0 16px}
+  .hero{padding:36px 0 32px}
+  .section{padding:44px 0}
+  .header-contacts .header-phone{display:none}
+  .header-mobile-phone{display:inline-block;font-size:16px;font-weight:800}
+  .header-contacts .viber-mini span{display:none}
+  .header-contacts .viber-mini{padding:10px;border-radius:12px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%}
+  .works-grid{grid-template-columns:1fr}
+  .sticky-viber{display:flex}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo">
+      <strong>УДАЛЕНИЕ ДЕРЕВЬЕВ</strong>
+      <span>Городское благоустройство · г. Жлобин</span>
+    </div>
+    <div class="header-contacts">
+      <a href="tel:+375293555539" class="header-phone">+375 (29) 355-55-39</a>
+      <a href="viber://chat?number=%2B375293555539" class="viber-mini">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.5 5.5 3.9 7.2v3.1c0 .5.5.8.9.5l2.9-1.7c.7.1 1.5.2 2.3.2 5.5 0 10-4.1 10-9.2S17.5 2 12 2z" fill="#fff"/><path d="M7.5 8.5c.3-.9 1-1 1.4-1 .3 0 .6 0 .8.6l.6 1.5c.1.3 0 .5-.2.7l-.5.5c-.2.2-.2.4-.1.6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.5-.5c.2-.2.4-.3.7-.2l1.5.6c.6.2.6.5.6.8 0 .4-.1 1.1-1 1.4-.5.2-1.1.3-1.8.1-1.3-.4-2.5-1.1-3.6-2.2-1.1-1.1-1.8-2.3-2.2-3.6-.2-.7-.1-1.3.1-1.8z" fill="#7360F2"/></svg>
+        <span>Написать в Viber</span>
+      </a>
+      <a href="tel:+375293555539" class="header-mobile-phone" style="display:none">+375 (29) 355-55-39</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Аккуратный спил деревьев и <span class="accent">расчистка участков</span> любой сложности</h1>
+      <p class="hero-sub">Без повреждения построек, проводов и забора. Вывоз порубочных остатков. Бесплатная оценка по фото в Viber за 5 минут. Работаем по г. Жлобину и области.</p>
+      <div class="hero-actions">
+        <a href="#contacts" class="btn btn-amber">Рассчитать стоимость</a>
+        <a href="viber://chat?number=%2B375293555539" class="btn btn-viber">Оценить по фото в Viber</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <!-- Замените на реальное фото hero-tree.jpg -->
+      <img src="hero-tree.jpg" alt="Профессиональный спил дерева арбористом" onerror="this.style.display='none'">
+      <div class="hero-badge">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Работаем со страховкой и профессиональным снаряжением</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Услуги</span>
+      <h2 class="section-title">Что мы делаем</h2>
+      <p class="section-desc">Профессиональный уход за участком — от аварийного дерева до полной расчистки территории.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i data-lucide="trees" width="26" height="26"></i></div>
+        <h3>Удаление аварийных и сложных деревьев</h3>
+        <p>Спил частями, с завешиванием и точным контролем падения. Работаем в стеснённых условиях рядом с постройками и проводами.</p>
+        <div class="service-price">Цена по запросу</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i data-lucide="shovel" width="26" height="26"></i></div>
+        <h3>Расчистка участков</h3>
+        <p>Удаление кустарника, мелколесья и бурьяна. Освобождаем территорию под стройку, газон или сад.</p>
+        <div class="service-price">Цена по запросу</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i data-lucide="scissors" width="26" height="26"></i></div>
+        <h3>Кронирование и обрезка</h3>
+        <p>Санитарная обрезка сухих веток, омоложение сада и формирование кроны для здоровья и эстетики.</p>
+        <div class="service-price">Цена по запросу</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i data-lucide="truck" width="26" height="26"></i></div>
+        <h3>Корчевание пней и вывоз веток</h3>
+        <p>Удаляем пни и вывозим порубочные остатки. Оставляем участок чистым — как после себя, так и после других.</p>
+        <div class="service-price">Цена по запросу</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORKS ================= -->
+<section class="section" id="works" style="background:var(--white)">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Наши работы</span>
+      <h2 class="section-title">До / После</h2>
+      <p class="section-desc">Реальные объекты — аккуратно, быстро и с уборкой территории.</p>
+    </div>
+    <div class="works-grid">
+      <div class="work-card">
+        <div class="work-img"><img src="work-1.jpg" alt="Расчистка участка" onerror="this.style.opacity='0'"></div>
+        <div class="work-caption">Расчистка запущенного участка 10 соток<span>за 1 день</span></div>
+      </div>
+      <div class="work-card">
+        <div class="work-img"><img src="work-2.jpg" alt="Спил аварийного дерева" onerror="this.style.opacity='0'"></div>
+        <div class="work-caption">Спил аварийного дерева рядом с домом<span>с завешиванием, без повреждений</span></div>
+      </div>
+      <div class="work-card">
+        <div class="work-img"><img src="work-3.jpg" alt="Кронирование сада" onerror="this.style.opacity='0'"></div>
+        <div class="work-caption">Омоложение старого сада<span>кронирование и вывоз веток</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STEPS ================= -->
+<section class="section" id="steps">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Как мы работаем</span>
+      <h2 class="section-title">Три простых шага</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>Присылаете фото или видео в Viber</h3>
+        <p>Опишите задачу и прикрепите снимки участка — этого достаточно для первичной оценки.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>Называем точную цену</h3>
+        <p>Стоимость не меняется в процессе. Фиксируем сумму до начала работ.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>Приезжаем, пилим, убираем за собой</h3>
+        <p>Работаем по графику, вывозим остатки и оставляем участок чистым.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTS ================= -->
+<section class="section" id="contacts" style="background:var(--white)">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Контакты</span>
+      <h2 class="section-title">Свяжитесь с нами удобным способом</h2>
+      <p class="section-desc">Бесплатная оценка по фото в Viber за 5 минут. Работаем по г. Жлобину и области.</p>
+    </div>
+    <div class="contacts-grid">
+      <!-- Left: contact card -->
+      <div class="contact-card">
+        <h2>Свяжитесь с нами удобным способом</h2>
+        <p class="sub">Ответим на вопросы и рассчитаем стоимость</p>
+        <a href="tel:+375293555539" class="contact-phone">+375 (29) 355-55-39</a>
+        <div class="contact-btns">
+          <a href="tel:+375293555539" class="btn btn-amber">Позвонить</a>
+          <a href="viber://chat?number=%2B375293555539" class="btn btn-viber-solid">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.5 5.5 3.9 7.2v3.1c0 .5.5.8.9.5l2.9-1.7c.7.1 1.5.2 2.3.2 5.5 0 10-4.1 10-9.2S17.5 2 12 2z" fill="#fff"/><path d="M7.5 8.5c.3-.9 1-1 1.4-1 .3 0 .6 0 .8.6l.6 1.5c.1.3 0 .5-.2.7l-.5.5c-.2.2-.2.4-.1.6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.5-.5c.2-.2.4-.3.7-.2l1.5.6c.6.2.6.5.6.8 0 .4-.1 1.1-1 1.4-.5.2-1.1.3-1.8.1-1.3-.4-2.5-1.1-3.6-2.2-1.1-1.1-1.8-2.3-2.2-3.6-.2-.7-.1-1.3.1-1.8z" fill="#7360F2"/></svg>
+            Написать в Viber
+          </a>
+        </div>
+        <div class="form-title">Или оставьте заявку — перезвоним:</div>
+        <form class="lead-form" id="leadForm">
+          <input type="text" name="name" placeholder="Ваше имя" required>
+          <input type="tel" name="phone" placeholder="Телефон" required>
+          <button type="submit" class="btn btn-amber">Жду звонка</button>
+        </form>
+      </div>
+      <!-- Right: map -->
+      <div class="map-card">
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=30.0299593%2C52.8848679&amp;z=16&amp;pt=30.0299593%2C52.8848679~pm2rdm" width="100%" height="350" style="border:0;display:block" loading="lazy" allowfullscreen title="Карта зоны выезда"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-logo">
+      <strong>УДАЛЕНИЕ ДЕРЕВЬЕВ</strong>
+      <span>Городское благоустройство · г. Жлобин</span>
+    </div>
+    <div class="footer-contacts">
+      <a href="tel:+375293555539" class="footer-phone">+375 (29) 355-55-39</a>
+      <a href="viber://chat?number=%2B375293555539" class="viber-mini">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.5 5.5 3.9 7.2v3.1c0 .5.5.8.9.5l2.9-1.7c.7.1 1.5.2 2.3.2 5.5 0 10-4.1 10-9.2S17.5 2 12 2z" fill="#fff"/><path d="M7.5 8.5c.3-.9 1-1 1.4-1 .3 0 .6 0 .8.6l.6 1.5c.1.3 0 .5-.2.7l-.5.5c-.2.2-.2.4-.1.6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.5-.5c.2-.2.4-.3.7-.2l1.5.6c.6.2.6.5.6.8 0 .4-.1 1.1-1 1.4-.5.2-1.1.3-1.8.1-1.3-.4-2.5-1.1-3.6-2.2-1.1-1.1-1.8-2.3-2.2-3.6-.2-.7-.1-1.3.1-1.8z" fill="#7360F2"/></svg>
+        <span>Viber</span>
+      </a>
+    </div>
+    <div class="footer-legal">Сервис «Удаление деревьев» · г. Жлобин, ул. Шоссейная, 109</div>
+  </div>
+</footer>
+
+<!-- ================= STICKY VIBER (mobile) ================= -->
+<a href="viber://chat?number=%2B375293555539" class="sticky-viber" aria-label="Написать в Viber">
+  <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.5 5.5 3.9 7.2v3.1c0 .5.5.8.9.5l2.9-1.7c.7.1 1.5.2 2.3.2 5.5 0 10-4.1 10-9.2S17.5 2 12 2z" fill="#fff"/><path d="M7.5 8.5c.3-.9 1-1 1.4-1 .3 0 .6 0 .8.6l.6 1.5c.1.3 0 .5-.2.7l-.5.5c-.2.2-.2.4-.1.6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.5-.5c.2-.2.4-.3.7-.2l1.5.6c.6.2.6.5.6.8 0 .4-.1 1.1-1 1.4-.5.2-1.1.3-1.8.1-1.3-.4-2.5-1.1-3.6-2.2-1.1-1.1-1.8-2.3-2.2-3.6-.2-.7-.1-1.3.1-1.8z" fill="#7360F2"/></svg>
+</a>
+
+<!-- ================= TOAST ================= -->
+<div class="toast" id="toast">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+  <span>Заявка отправлена! Перезвоним в течение 15 минут.</span>
+</div>
+
+<script>
+// Lucide icons
+lucide.createIcons();
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var target = document.querySelector(this.getAttribute('href'));
+    if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+
+// Lead form → toast
+var form = document.getElementById('leadForm');
+var toast = document.getElementById('toast');
+var toastTimer;
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 4000);
+  form.reset();
+});
+</script>
+</body>
+</html>
